@@ -12,8 +12,8 @@ const String CMD = "DO\n";
 volatile bool  btn_event_registered = false;
 volatile u32_t last_press           = 0;
 
-LedState currentState = LedState::Off;
-Led      led(LED_PIN);
+bool is_led_on = false;
+Led  led(LED_PIN);
 
 void IRAM_ATTR on_button_press() {
     u32_t now = millis();
@@ -68,7 +68,7 @@ void loop() {
 
     String msg = read_from_uart();
     if (msg == CMD) {
-        currentState = currentState == LedState::Off ? LedState::On : LedState::Off;
-        led.set(currentState);
+        is_led_on = !is_led_on;
+        is_led_on ? led.on() : led.off();
     }
 }

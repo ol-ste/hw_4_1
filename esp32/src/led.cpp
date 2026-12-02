@@ -7,23 +7,10 @@ void Led::init() {
     pinMode(pin, OUTPUT);
 }
 
-void Led::set(LedState state) {
-    switch (state) {
-    case LedState::Off:
-        Off();
-        break;
-    case LedState::On:
-        On();
-        break;
-    default:
-        break;
-    }
-}
-
-void Led::On() {
+void Led::on() {
     GPIO.out_w1ts = ledMask;
 }
 
-void Led::Off() {
+void Led::off() {
     GPIO.out_w1tc = ledMask;
 }
